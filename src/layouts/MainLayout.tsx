@@ -1,7 +1,7 @@
 
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/common/Sidebar";
-import Topbar from "../components/common/Topbar"
+import Topbar from "../components/common/Topbar";
 
 function MainLayout() {
   return (

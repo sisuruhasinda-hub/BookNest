@@ -386,3 +386,168 @@ td {
     flex-direction: column;
   }
 }
+
+
+/* Book Catalogue */
+
+.catalogue-page {
+  width: 100%;
+}
+
+.catalogue-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.catalogue-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 13px 16px;
+  border-radius: 9px;
+  flex: 1;
+  max-width: 500px;
+  color: #64748b;
+}
+
+.catalogue-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+}
+
+.catalogue-controls select {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 13px 16px;
+  color: #334155;
+  min-width: 180px;
+}
+
+.catalogue-results {
+  margin-bottom: 20px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.book-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8edf4;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.book-cover {
+  height: 145px;
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.book-cover span {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: white;
+  color: #1d4ed8;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.book-cover-icon {
+  font-size: 48px;
+}
+
+.book-card-content {
+  padding: 19px;
+}
+
+.book-card-content h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.book-author,
+.book-year {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 9px;
+}
+
+.book-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.book-copies {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.catalogue-message {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  color: #64748b;
+  border-radius: 10px;
+}
+
+.catalogue-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 18px;
+  border-radius: 9px;
+}
+
+@media (max-width: 1000px) {
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .catalogue-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .catalogue-search {
+    max-width: none;
+  }
+
+  .catalogue-controls select {
+    width: 100%;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

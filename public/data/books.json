@@ -1,0 +1,103 @@
+
+[
+  {
+    "id": 1,
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "Self Development",
+    "isbn": "9780735211292",
+    "publishedYear": 2018,
+    "totalCopies": 5,
+    "availableCopies": 3
+  },
+  {
+    "id": 2,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "category": "Fantasy",
+    "isbn": "9780547928227",
+    "publishedYear": 1937,
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": 3,
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Programming",
+    "isbn": "9780132350884",
+    "publishedYear": 2008,
+    "totalCopies": 6,
+    "availableCopies": 2
+  },
+  {
+    "id": 4,
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert Kiyosaki",
+    "category": "Finance",
+    "isbn": "9781612680194",
+    "publishedYear": 1997,
+    "totalCopies": 5,
+    "availableCopies": 5
+  },
+  {
+    "id": 5,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "category": "Fantasy",
+    "isbn": "9780747532699",
+    "publishedYear": 1997,
+    "totalCopies": 8,
+    "availableCopies": 3
+  },
+  {
+    "id": 6,
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "category": "Finance",
+    "isbn": "9780857197689",
+    "publishedYear": 2020,
+    "totalCopies": 4,
+    "availableCopies": 2
+  },
+  {
+    "id": 7,
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "category": "Programming",
+    "isbn": "9780135957059",
+    "publishedYear": 2019,
+    "totalCopies": 5,
+    "availableCopies": 5
+  },
+  {
+    "id": 8,
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "category": "Fiction",
+    "isbn": "9780062315007",
+    "publishedYear": 1988,
+    "totalCopies": 6,
+    "availableCopies": 0
+  },
+  {
+    "id": 9,
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "category": "Self Development",
+    "isbn": "9781585424337",
+    "publishedYear": 1937,
+    "totalCopies": 5,
+    "availableCopies": 4
+  },
+  {
+    "id": 10,
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "category": "Fiction",
+    "isbn": "9780061120084",
+    "publishedYear": 1960,
+    "totalCopies": 4,
+    "availableCopies": 1
+  }
+]
