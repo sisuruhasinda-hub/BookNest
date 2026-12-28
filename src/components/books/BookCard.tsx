@@ -8,14 +8,21 @@ interface BookCardProps {
 function BookCard({ book }: BookCardProps) {
   const isAvailable = book.availableCopies > 0;
 
+  const coverUrl = `https://covers.openlibrary.org/b/isbn/${book.isbn}-L.jpg`;
+
+
   return (
     <article className="book-card">
 
       <div className="book-cover">
-        <span>{book.category}</span>
-        <div className="book-cover-icon">📖</div>
+        <img
+          src={coverUrl}
+          alt={`Cover of ${book.title}`}
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
       </div>
-
       <div className="book-card-content">
 
         <h3>{book.title}</h3>

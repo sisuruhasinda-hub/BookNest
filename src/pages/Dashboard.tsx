@@ -10,25 +10,25 @@ function Dashboard() {
   const statistics = [
     {
       title: "Total Books",
-      value: "1,250",
+      value: "10",
       icon: BookOpen,
       color: "blue",
     },
     {
       title: "Available Books",
-      value: "980",
+      value: "09",
       icon: BookCheck,
       color: "green",
     },
     {
       title: "Borrowed Books",
-      value: "270",
+      value: "0",
       icon: BookCopy,
       color: "orange",
     },
     {
       title: "Members",
-      value: "450",
+      value: "0",
       icon: Users,
       color: "purple",
     },
@@ -69,10 +69,7 @@ function Dashboard() {
           <p>Welcome back! Here's your library overview.</p>
         </div>
 
-        <button className="primary-btn">
-          + Add New Book
-        </button>
-      </div>
+    </div>
 
       <div className="stats-grid">
         {statistics.map((item) => {
