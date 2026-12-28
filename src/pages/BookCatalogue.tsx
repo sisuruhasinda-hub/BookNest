@@ -1,23 +1,47 @@
 
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
+
+import type { Book } from "../types/Book";
+import type { Loan } from "../types/Loan";
 
 import { getBooks } from "../services/bookService";
+import { getLoans } from "../services/loanService";
+
 import useBookStore from "../store/bookStore";
+import useLoanStore from "../store/loanStore";
 
 import BookCard from "../components/books/BookCard";
 
 function BookCatalogue() {
+  // Get book information and functions from Zustand
   const books = useBookStore((state) => state.books);
   const hasLoaded = useBookStore((state) => state.hasLoaded);
   const setBooks = useBookStore((state) => state.setBooks);
+  const updateBook = useBookStore((state) => state.updateBook);
 
+  // Get loan information and functions from Zustand
+  const loans = useLoanStore((state) => state.loans);
+  const loansLoaded = useLoanStore((state) => state.hasLoaded);
+  const setLoans = useLoanStore((state) => state.setLoans);
+  const addLoan = useLoanStore((state) => state.addLoan);
+
+  // Search and category filter states
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
+  // Loading and error states
   const [loading, setLoading] = useState(!hasLoaded);
   const [error, setError] = useState("");
+  const [loanError, setLoanError] = useState("");
 
+  // Success and error notification
+  const [message, setMessage] = useState("");
+
+  // Temporary member ID until authentication is implemented
+  const memberId = "M001";
+
+  // Load books from JSON
   useEffect(() => {
     if (hasLoaded) return;
 
@@ -26,10 +50,13 @@ function BookCatalogue() {
         setLoading(true);
 
         const data = await getBooks();
+
         setBooks(data);
       } catch (err) {
         setError(
-          err instanceof Error ? err.message : "Something went wrong"
+          err instanceof Error
+            ? err.message
+            : "Something went wrong"
         );
       } finally {
         setLoading(false);
@@ -39,11 +66,33 @@ function BookCatalogue() {
     loadBooks();
   }, [hasLoaded, setBooks]);
 
+  // Load loan records from JSON
+  useEffect(() => {
+    if (loansLoaded) return;
+
+    async function loadLoans() {
+      try {
+        const data = await getLoans();
+        setLoans(data);
+      } catch (err) {
+        setLoanError(
+          err instanceof Error
+            ? err.message
+            : "Failed to load loan records"
+        );
+      }
+    }
+
+    loadLoans();
+  }, [loansLoaded, setLoans]);
+
+  // Get all available categories
   const categories = [
     "All",
     ...new Set(books.map((book) => book.category)),
   ];
 
+  // Search and filter books
   const filteredBooks = books.filter((book) => {
     const matchesSearch =
       book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -56,9 +105,68 @@ function BookCatalogue() {
     return matchesSearch && matchesCategory;
   });
 
+  // Borrow a book
+  function handleBorrowBook(book: Book) {
+    // Check whether loan records have loaded
+    if (!loansLoaded) {
+      setMessage("Please wait until loan records finish loading.");
+      return;
+    }
+
+    // Check whether copies are available
+    if (book.availableCopies <= 0) {
+      setMessage("Sorry, this book is currently unavailable.");
+      return;
+    }
+
+    // Check whether this member already borrowed this book
+    const alreadyBorrowed = loans.some(
+      (loan) =>
+        loan.bookId === book.id &&
+        loan.memberId === memberId &&
+        loan.status === "Borrowed"
+    );
+
+    if (alreadyBorrowed) {
+      setMessage("You have already borrowed this book.");
+      return;
+    }
+
+    // Get today's date
+    const borrowDate = new Date();
+
+    // Calculate the due date (14 days later)
+    const dueDate = new Date(borrowDate);
+    dueDate.setDate(dueDate.getDate() + 14);
+
+    // Create a new loan record
+    const newLoan: Loan = {
+      id: Date.now(),
+      bookId: book.id,
+      memberId: memberId,
+      borrowDate: borrowDate.toISOString().split("T")[0],
+      dueDate: dueDate.toISOString().split("T")[0],
+      status: "Borrowed",
+    };
+
+    // Add the loan to Zustand
+    addLoan(newLoan);
+
+    // Reduce the available copies by one
+    updateBook({
+      ...book,
+      availableCopies: book.availableCopies - 1,
+    });
+
+    setMessage(
+      `"${book.title}" was borrowed successfully. Return it by ${dueDate.toLocaleDateString()}.`
+    );
+  }
+
   return (
     <div className="catalogue-page">
 
+      {/* Page heading */}
       <div className="page-heading">
         <div>
           <h1>Book Catalogue</h1>
@@ -66,6 +174,21 @@ function BookCatalogue() {
         </div>
       </div>
 
+      {/* Success and error messages */}
+      {message && (
+        <div className="catalogue-notice" role="status">
+          <span>{message}</span>
+
+          <button
+            onClick={() => setMessage("")}
+            aria-label="Dismiss message"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      {/* Search and category filter */}
       <div className="catalogue-controls">
 
         <div className="catalogue-search">
@@ -75,13 +198,17 @@ function BookCatalogue() {
             type="text"
             placeholder="Search by title or author..."
             value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={(event) =>
+              setSearchTerm(event.target.value)
+            }
           />
         </div>
 
         <select
           value={selectedCategory}
-          onChange={(event) => setSelectedCategory(event.target.value)}
+          onChange={(event) =>
+            setSelectedCategory(event.target.value)
+          }
         >
           {categories.map((category) => (
             <option key={category} value={category}>
@@ -92,14 +219,18 @@ function BookCatalogue() {
 
       </div>
 
+      {/* Number of displayed books */}
       <div className="catalogue-results">
         <p>
           Showing {filteredBooks.length} of {books.length} books
         </p>
       </div>
 
+      {/* Display books */}
       {loading ? (
-        <p className="catalogue-message">Loading books...</p>
+        <p className="catalogue-message">
+          Loading books...
+        </p>
       ) : error ? (
         <div className="catalogue-error" role="alert">
           {error}
@@ -110,9 +241,39 @@ function BookCatalogue() {
         </p>
       ) : (
         <div className="books-grid">
+
           {filteredBooks.map((book) => (
-            <BookCard key={book.id} book={book} />
+            <div className="book-item" key={book.id}>
+
+              <BookCard book={book} />
+
+              {/* Borrow Book button */}
+              <div className="book-actions">
+                <button
+                  className="borrow-btn"
+                  disabled={
+                    book.availableCopies === 0 ||
+                    !loansLoaded ||
+                    !!loanError
+                  }
+                  onClick={() => handleBorrowBook(book)}
+                >
+                  {book.availableCopies > 0
+                    ? "Borrow Book"
+                    : "Unavailable"}
+                </button>
+              </div>
+
+            </div>
           ))}
+
+        </div>
+      )}
+
+      {/* Loan loading error */}
+      {loanError && (
+        <div className="catalogue-error" role="alert">
+          {loanError}
         </div>
       )}
 
