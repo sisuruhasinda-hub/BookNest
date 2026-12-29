@@ -23,7 +23,7 @@ const demoUsers: User[] = [
   {
     id: "M001",
     name: "John Member",
-    email: "member@gmail.com",
+    email: "Jhon@gmail.com",
     password: "member123",
     role: "Member",
   },
