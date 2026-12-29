@@ -6,9 +6,12 @@ import Dashboard from "./pages/Dashboard";
 import BookCatalogue from "./pages/BookCatalogue";
 import MyBooks from "./pages/MyBooks";
 import ManageBooks from "./pages/ManageBooks";
+import Login from "./pages/Login";
+
 function App() {
   return (
     <Routes>
+       <Route path="/login" element={<Login />} />
       <Route element={<MainLayout />}>
         <Route path="/" element={<Dashboard />} />
 

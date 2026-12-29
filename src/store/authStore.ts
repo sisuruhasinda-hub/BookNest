@@ -16,7 +16,7 @@ const demoUsers: User[] = [
   {
     id: "L001",
     name: "Library Admin",
-    email: "admin@gmail.com",
+    email: "sisuru@gmail.com",
     password: "sisuru2007",
     role: "Librarian",
   },

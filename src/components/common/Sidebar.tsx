@@ -4,7 +4,7 @@ import {
      BookMarked,
      Users, 
      Settings, 
-     LogOut, 
+     LogIn, 
     } from "lucide-react";
 
 
@@ -49,8 +49,8 @@ function Sidebar() {
         </NavLink>
 
         <NavLink to="/login" className="nav-link">
-          <LogOut size={20} />
-          <span>Logout</span>
+          <LogIn size={20} />
+          <span>Login</span>
         </NavLink>
       </div>
     </aside>

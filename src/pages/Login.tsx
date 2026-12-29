@@ -93,27 +93,6 @@ function Login() {
           </button>
 
         </form>
-
-        <div className="demo-accounts">
-          <h3>Demo Login Details</h3>
-
-          <p>
-            <strong>Librarian:</strong> admin@booknest.com
-          </p>
-          <p>
-            <strong>Password:</strong> admin123
-          </p>
-
-          <div className="demo-divider"></div>
-
-          <p>
-            <strong>Member:</strong> member@booknest.com
-          </p>
-          <p>
-            <strong>Password:</strong> member123
-          </p>
-        </div>
-
       </div>
     </div>
   );
