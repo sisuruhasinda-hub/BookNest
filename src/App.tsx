@@ -2,23 +2,45 @@
 import { Routes, Route } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
+
 import Dashboard from "./pages/Dashboard";
 import BookCatalogue from "./pages/BookCatalogue";
 import MyBooks from "./pages/MyBooks";
 import ManageBooks from "./pages/ManageBooks";
 import Login from "./pages/Login";
 
+import ProtectedRoute from "./components/common/ProtectedRoute";
+
 function App() {
   return (
     <Routes>
-       <Route path="/login" element={<Login />} />
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Dashboard />} />
 
-        <Route path="/books" element={<BookCatalogue/>}/>
-        <Route path="/my-books" element={<MyBooks />} />
-        <Route path="/manage-books" element={<ManageBooks />} />
+      {/* Public Login Page */}
+      <Route path="/login" element={<Login />} />
+
+      {/* All authenticated users */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<MainLayout />}>
+
+          {/* Dashboard - Both roles */}
+          <Route path="/" element={<Dashboard />} />
+
+          {/* Book Catalogue - Both roles */}
+          <Route path="/books" element={<BookCatalogue />} />
+
+          {/* Member Only */}
+          <Route element={<ProtectedRoute allowedRoles={["Member"]} />}>
+            <Route path="/my-books" element={<MyBooks />} />
+          </Route>
+
+          {/* Librarian Only */}
+          <Route element={<ProtectedRoute allowedRoles={["Librarian"]} />}>
+            <Route path="/manage-books" element={<ManageBooks />} />
+          </Route>
+
+        </Route>
       </Route>
+
     </Routes>
   );
 }
