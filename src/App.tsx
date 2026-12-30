@@ -10,6 +10,7 @@ import ManageBooks from "./pages/ManageBooks";
 import Login from "./pages/Login";
 
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -40,6 +41,8 @@ function App() {
 
         </Route>
       </Route>
+      {/* 404 Not Found Page */}
+      <Route path="*" element={<NotFound />} />
 
     </Routes>
   );

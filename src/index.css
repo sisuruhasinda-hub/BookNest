@@ -1063,3 +1063,205 @@ td {
   background: #e2e8f0;
   margin: 12px 0;
 }
+
+
+/* 404 Not Found Page */
+
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #f1f5f9;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 45px 30px;
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.not-found-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 16px;
+}
+
+.not-found-card h1 {
+  font-size: 65px;
+  color: #2563eb;
+  margin-bottom: 5px;
+}
+
+.not-found-card h2 {
+  font-size: 23px;
+  color: #172554;
+  margin-bottom: 12px;
+}
+
+.not-found-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.not-found-btn:hover {
+  background: #1d4ed8;
+}
+
+
+
+/* Additional Responsive Improvements */
+
+/* Tablet and smaller laptops */
+@media (max-width: 1100px) {
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 25px 20px;
+  }
+
+  .content-card {
+    padding: 18px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 700px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    padding: 12px;
+    position: relative;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-logo h2 {
+    display: block;
+  }
+
+  .menu-title {
+    display: none;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .nav-link span {
+    display: inline;
+    font-size: 12px;
+  }
+
+  .sidebar-bottom {
+    margin-top: 10px;
+  }
+
+  .sidebar-user {
+    text-align: center;
+  }
+
+  .sidebar-logout {
+    justify-content: center;
+  }
+
+  .main-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .main-content {
+    padding: 18px 12px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .stat-card h2 {
+    font-size: 20px;
+  }
+
+  .page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .book-modal {
+    padding: 18px;
+  }
+}
+
+/* Very small mobile devices */
+@media (max-width: 400px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+
+  .sidebar-menu .nav-link span {
+    font-size: 11px;
+  }
+}
