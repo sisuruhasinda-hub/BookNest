@@ -14,17 +14,19 @@ function BookForm({
   onSubmit,
   onCancel,
 }: BookFormProps) {
-
   const [title, setTitle] = useState(initialBook?.title ?? "");
   const [author, setAuthor] = useState(initialBook?.author ?? "");
   const [category, setCategory] = useState(initialBook?.category ?? "Fiction");
   const [isbn, setIsbn] = useState(initialBook?.isbn ?? "");
+
   const [publishedYear, setPublishedYear] = useState(
     String(initialBook?.publishedYear ?? new Date().getFullYear())
   );
+
   const [totalCopies, setTotalCopies] = useState(
     String(initialBook?.totalCopies ?? 1)
   );
+
   const [availableCopies, setAvailableCopies] = useState(
     String(initialBook?.availableCopies ?? 1)
   );
@@ -84,26 +86,35 @@ function BookForm({
       availableCopies: available,
     };
 
+    setError("");
     onSubmit(book);
   }
 
   return (
-    <form className="book-form" onSubmit={handleSubmit}>
-
+    <form
+      className="book-form"
+      onSubmit={handleSubmit}
+      aria-label={initialBook ? "Edit book form" : "Add book form"}
+      noValidate
+    >
       <label htmlFor="book-title">Book Title</label>
       <input
         id="book-title"
+        type="text"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
         required
+        aria-required="true"
       />
 
       <label htmlFor="book-author">Author</label>
       <input
         id="book-author"
+        type="text"
         value={author}
         onChange={(event) => setAuthor(event.target.value)}
         required
+        aria-required="true"
       />
 
       <label htmlFor="book-category">Category</label>
@@ -111,6 +122,8 @@ function BookForm({
         id="book-category"
         value={category}
         onChange={(event) => setCategory(event.target.value)}
+        required
+        aria-required="true"
       >
         <option>Fiction</option>
         <option>Fantasy</option>
@@ -124,19 +137,30 @@ function BookForm({
       <label htmlFor="book-isbn">ISBN</label>
       <input
         id="book-isbn"
+        type="text"
+        inputMode="numeric"
         value={isbn}
         onChange={(event) => setIsbn(event.target.value)}
         placeholder="10 or 13 digits"
+        aria-describedby="isbn-help"
         required
+        aria-required="true"
       />
+      <span id="isbn-help">
+        Enter a 10 or 13 digit ISBN. Hyphens are allowed.
+      </span>
 
       <label htmlFor="book-year">Published Year</label>
       <input
         id="book-year"
         type="number"
+        min="1000"
+        max={new Date().getFullYear()}
+        step="1"
         value={publishedYear}
         onChange={(event) => setPublishedYear(event.target.value)}
         required
+        aria-required="true"
       />
 
       <label htmlFor="book-total">Total Copies</label>
@@ -144,9 +168,11 @@ function BookForm({
         id="book-total"
         type="number"
         min="1"
+        step="1"
         value={totalCopies}
         onChange={(event) => setTotalCopies(event.target.value)}
         required
+        aria-required="true"
       />
 
       <label htmlFor="book-available">Available Copies</label>
@@ -154,19 +180,25 @@ function BookForm({
         id="book-available"
         type="number"
         min="0"
+        step="1"
         value={availableCopies}
         onChange={(event) => setAvailableCopies(event.target.value)}
         required
+        aria-required="true"
       />
 
       {error && (
-        <p className="form-error" role="alert">
+        <p className="form-error" role="alert" aria-live="assertive">
           {error}
         </p>
       )}
 
       <div className="book-form-actions">
-        <button type="button" className="cancel-btn" onClick={onCancel}>
+        <button
+          type="button"
+          className="cancel-btn"
+          onClick={onCancel}
+        >
           Cancel
         </button>
 
@@ -174,7 +206,6 @@ function BookForm({
           {initialBook ? "Save Changes" : "Add Book"}
         </button>
       </div>
-
     </form>
   );
 }

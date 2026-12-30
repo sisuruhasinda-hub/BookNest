@@ -63,21 +63,29 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
+
+      {/* Dashboard heading */}
       <div className="page-heading">
         <div>
           <h1>Dashboard</h1>
           <p>Welcome back! Here's your library overview.</p>
         </div>
+      </div>
 
-    </div>
-
-      <div className="stats-grid">
+      {/* Library statistics */}
+      <section
+        className="stats-grid"
+        aria-label="Library statistics"
+      >
         {statistics.map((item) => {
           const Icon = item.icon;
 
           return (
-            <div className="stat-card" key={item.title}>
-              <div className={`stat-icon ${item.color}`}>
+            <article className="stat-card" key={item.title}>
+              <div
+                className={`stat-icon ${item.color}`}
+                aria-hidden="true"
+              >
                 <Icon size={25} />
               </div>
 
@@ -85,40 +93,58 @@ function Dashboard() {
                 <p>{item.title}</p>
                 <h2>{item.value}</h2>
               </div>
-            </div>
+            </article>
           );
         })}
-      </div>
+      </section>
 
-      <div className="content-card">
+      {/* Recent books table */}
+      <section
+        className="content-card"
+        aria-labelledby="recent-books-heading"
+      >
         <div className="section-heading">
           <div>
-            <h2>Recent Books</h2>
+            <h2 id="recent-books-heading">
+              Recent Books
+            </h2>
+
             <p>Recently added books in your library</p>
           </div>
 
-          <button className="view-btn">
+          <button
+            type="button"
+            className="view-btn"
+            aria-label="View all books in the catalogue"
+          >
             View All
           </button>
         </div>
 
         <div className="table-container">
           <table>
+            <caption className="sr-only">
+              Recently added library books and their availability status
+            </caption>
+
             <thead>
               <tr>
-                <th>Book Title</th>
-                <th>Author</th>
-                <th>Category</th>
-                <th>Status</th>
+                <th scope="col">Book Title</th>
+                <th scope="col">Author</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
               </tr>
             </thead>
 
             <tbody>
               {recentBooks.map((book) => (
                 <tr key={book.title}>
-                  <td>{book.title}</td>
+                  <th scope="row">{book.title}</th>
+
                   <td>{book.author}</td>
+
                   <td>{book.category}</td>
+
                   <td>
                     <span
                       className={`status ${
@@ -126,6 +152,7 @@ function Dashboard() {
                           ? "available"
                           : "borrowed"
                       }`}
+                      aria-label={`Book status: ${book.status}`}
                     >
                       {book.status}
                     </span>
@@ -135,7 +162,8 @@ function Dashboard() {
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
+
     </div>
   );
 }

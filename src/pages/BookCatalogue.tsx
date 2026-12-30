@@ -38,7 +38,7 @@ function BookCatalogue() {
   // Success and error notification
   const [message, setMessage] = useState("");
 
-  // Temporary member ID until authentication is implemented
+  // Temporary member ID
   const memberId = "M001";
 
   // Load books from JSON
@@ -107,19 +107,16 @@ function BookCatalogue() {
 
   // Borrow a book
   function handleBorrowBook(book: Book) {
-    // Check whether loan records have loaded
     if (!loansLoaded) {
       setMessage("Please wait until loan records finish loading.");
       return;
     }
 
-    // Check whether copies are available
     if (book.availableCopies <= 0) {
       setMessage("Sorry, this book is currently unavailable.");
       return;
     }
 
-    // Check whether this member already borrowed this book
     const alreadyBorrowed = loans.some(
       (loan) =>
         loan.bookId === book.id &&
@@ -135,11 +132,11 @@ function BookCatalogue() {
     // Get today's date
     const borrowDate = new Date();
 
-    // Calculate the due date (14 days later)
+    // Calculate due date (14 days later)
     const dueDate = new Date(borrowDate);
     dueDate.setDate(dueDate.getDate() + 14);
 
-    // Create a new loan record
+    // Create new loan record
     const newLoan: Loan = {
       id: Date.now(),
       bookId: book.id,
@@ -149,10 +146,10 @@ function BookCatalogue() {
       status: "Borrowed",
     };
 
-    // Add the loan to Zustand
+    // Add loan to Zustand
     addLoan(newLoan);
 
-    // Reduce the available copies by one
+    // Reduce available copies
     updateBook({
       ...book,
       availableCopies: book.availableCopies - 1,
@@ -176,26 +173,39 @@ function BookCatalogue() {
 
       {/* Success and error messages */}
       {message && (
-        <div className="catalogue-notice" role="status">
+        <div
+          className="catalogue-notice"
+          role="status"
+          aria-live="polite"
+        >
           <span>{message}</span>
 
           <button
+            type="button"
             onClick={() => setMessage("")}
-            aria-label="Dismiss message"
+            aria-label="Dismiss notification"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {/* Search and category filter */}
-      <div className="catalogue-controls">
-
+      <div
+        className="catalogue-controls"
+        role="search"
+        aria-label="Search and filter books"
+      >
         <div className="catalogue-search">
-          <Search size={20} />
+          <Search size={20} aria-hidden="true" />
+
+          <label className="sr-only" htmlFor="book-search">
+            Search books by title or author
+          </label>
 
           <input
-            type="text"
+            id="book-search"
+            type="search"
             placeholder="Search by title or author..."
             value={searchTerm}
             onChange={(event) =>
@@ -204,31 +214,41 @@ function BookCatalogue() {
           />
         </div>
 
-        <select
-          value={selectedCategory}
-          onChange={(event) =>
-            setSelectedCategory(event.target.value)
-          }
-        >
-          {categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
+        <div>
+          <label className="sr-only" htmlFor="category-filter">
+            Filter books by category
+          </label>
 
+          <select
+            id="category-filter"
+            value={selectedCategory}
+            onChange={(event) =>
+              setSelectedCategory(event.target.value)
+            }
+          >
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* Number of displayed books */}
       <div className="catalogue-results">
-        <p>
+        <p role="status" aria-live="polite" aria-atomic="true">
           Showing {filteredBooks.length} of {books.length} books
         </p>
       </div>
 
       {/* Display books */}
       {loading ? (
-        <p className="catalogue-message">
+        <p
+          className="catalogue-message"
+          role="status"
+          aria-live="polite"
+        >
           Loading books...
         </p>
       ) : error ? (
@@ -236,11 +256,11 @@ function BookCatalogue() {
           {error}
         </div>
       ) : filteredBooks.length === 0 ? (
-        <p className="catalogue-message">
+        <p className="catalogue-message" role="status">
           No books found. Try another search.
         </p>
       ) : (
-        <div className="books-grid">
+        <div className="books-grid" aria-label="Available books">
 
           {filteredBooks.map((book) => (
             <div className="book-item" key={book.id}>
@@ -250,6 +270,7 @@ function BookCatalogue() {
               {/* Borrow Book button */}
               <div className="book-actions">
                 <button
+                  type="button"
                   className="borrow-btn"
                   disabled={
                     book.availableCopies === 0 ||
@@ -257,6 +278,11 @@ function BookCatalogue() {
                     !!loanError
                   }
                   onClick={() => handleBorrowBook(book)}
+                  aria-label={
+                    book.availableCopies > 0
+                      ? `Borrow ${book.title}`
+                      : `${book.title} is unavailable`
+                  }
                 >
                   {book.availableCopies > 0
                     ? "Borrow Book"

@@ -27,6 +27,7 @@ function MyBooks() {
 
   const memberId = "M001";
 
+  // Load books and loan records
   useEffect(() => {
     async function loadData() {
       try {
@@ -63,6 +64,7 @@ function MyBooks() {
     loadData();
   }, [booksLoaded, loansLoaded, setBooks, setLoans]);
 
+  // Get loans belonging to the current member
   const myLoans = loans.filter(
     (loan) => loan.memberId === memberId
   );
@@ -75,10 +77,12 @@ function MyBooks() {
     (loan) => loan.status === "Returned"
   );
 
+  // Find a book using its ID
   function findBook(bookId: number): Book | undefined {
     return books.find((book) => book.id === bookId);
   }
 
+  // Return a borrowed book
   function handleReturnBook(loan: Loan) {
     const confirmed = window.confirm(
       "Are you sure you want to return this book?"
@@ -117,6 +121,7 @@ function MyBooks() {
     setMessage(`"${book.title}" returned successfully.`);
   }
 
+  // Check whether a book is overdue
   function getStatus(dueDate: string) {
     const today = new Date();
     const due = new Date(`${dueDate}T00:00:00`);
@@ -129,6 +134,7 @@ function MyBooks() {
   return (
     <div className="my-books-page">
 
+      {/* Page heading */}
       <div className="page-heading">
         <div>
           <h1>My Books</h1>
@@ -136,22 +142,43 @@ function MyBooks() {
         </div>
       </div>
 
+      {/* Return notifications */}
       {message && (
-        <div className="catalogue-notice" role="status">
+        <div
+          className="catalogue-notice"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
           <span>{message}</span>
-          <button onClick={() => setMessage("")} aria-label="Dismiss message">
-            ×
+
+          <button
+            type="button"
+            onClick={() => setMessage("")}
+            aria-label="Dismiss notification"
+          >
+            <span aria-hidden="true"></span>
           </button>
         </div>
       )}
 
+      {/* Loading and error states */}
       {loading ? (
-        <p className="catalogue-message">Loading your books...</p>
+        <p
+          className="catalogue-message"
+          role="status"
+          aria-live="polite"
+        >
+          Loading your books...
+        </p>
       ) : error ? (
-        <div className="catalogue-error" role="alert">{error}</div>
+        <div className="catalogue-error" role="alert">
+          {error}
+        </div>
       ) : (
         <>
-          <div className="loan-summary">
+          {/* Loan summary */}
+          <div className="loan-summary" aria-label="Book loan summary">
             <div className="loan-summary-card">
               <p>Currently Borrowed</p>
               <h2>{activeLoans.length}</h2>
@@ -163,41 +190,63 @@ function MyBooks() {
             </div>
           </div>
 
-          <section className="loan-section">
-            <h2>Currently Borrowed Books</h2>
+          {/* Currently borrowed books */}
+          <section
+            className="loan-section"
+            aria-labelledby="borrowed-heading"
+          >
+            <h2 id="borrowed-heading">
+              Currently Borrowed Books
+            </h2>
 
             {activeLoans.length === 0 ? (
-              <p className="catalogue-message">
+              <p className="catalogue-message" role="status">
                 You have no currently borrowed books.
               </p>
             ) : (
               <div className="loan-list">
                 {activeLoans.map((loan) => {
                   const book = findBook(loan.bookId);
+                  const status = getStatus(loan.dueDate);
 
                   return (
-                    <article className="loan-card" key={loan.id}>
+                    <article
+                      className="loan-card"
+                      key={loan.id}
+                      aria-labelledby={`active-book-${loan.id}`}
+                    >
                       <div className="loan-book-info">
-                        <h3>{book?.title ?? "Book not found"}</h3>
-                        <p>Author: {book?.author ?? "Unknown"}</p>
+                        <h3 id={`active-book-${loan.id}`}>
+                          {book?.title ?? "Book not found"}
+                        </h3>
+
+                        <p>
+                          Author: {book?.author ?? "Unknown"}
+                        </p>
+
                         <p>Borrowed: {loan.borrowDate}</p>
+
                         <p>Due date: {loan.dueDate}</p>
 
                         <span
                           className={`loan-status ${
-                            getStatus(loan.dueDate) === "Overdue"
+                            status === "Overdue"
                               ? "overdue"
                               : "on-time"
                           }`}
+                          role="status"
+                          aria-label={`Loan status: ${status}`}
                         >
-                          {getStatus(loan.dueDate)}
+                          {status}
                         </span>
                       </div>
 
                       <button
+                        type="button"
                         className="return-btn"
                         disabled={!book}
                         onClick={() => handleReturnBook(loan)}
+                        aria-label={`Return ${book?.title ?? "book"}`}
                       >
                         Return Book
                       </button>
@@ -208,11 +257,17 @@ function MyBooks() {
             )}
           </section>
 
-          <section className="loan-section">
-            <h2>Returned Books</h2>
+          {/* Returned books */}
+          <section
+            className="loan-section"
+            aria-labelledby="returned-heading"
+          >
+            <h2 id="returned-heading">
+              Returned Books
+            </h2>
 
             {returnedLoans.length === 0 ? (
-              <p className="catalogue-message">
+              <p className="catalogue-message" role="status">
                 No returned books yet.
               </p>
             ) : (
@@ -221,15 +276,32 @@ function MyBooks() {
                   const book = findBook(loan.bookId);
 
                   return (
-                    <article className="loan-card" key={loan.id}>
+                    <article
+                      className="loan-card"
+                      key={loan.id}
+                      aria-labelledby={`returned-book-${loan.id}`}
+                    >
                       <div className="loan-book-info">
-                        <h3>{book?.title ?? "Book not found"}</h3>
-                        <p>Author: {book?.author ?? "Unknown"}</p>
+                        <h3 id={`returned-book-${loan.id}`}>
+                          {book?.title ?? "Book not found"}
+                        </h3>
+
+                        <p>
+                          Author: {book?.author ?? "Unknown"}
+                        </p>
+
                         <p>Borrowed: {loan.borrowDate}</p>
-                        <p>Returned: {loan.returnDate ?? "Not recorded"}</p>
+
+                        <p>
+                          Returned: {loan.returnDate ?? "Not recorded"}
+                        </p>
                       </div>
 
-                      <span className="loan-status returned">
+                      <span
+                        className="loan-status returned"
+                        role="status"
+                        aria-label="Loan status: Returned"
+                      >
                         Returned
                       </span>
                     </article>

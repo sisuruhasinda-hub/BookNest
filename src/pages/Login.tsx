@@ -37,29 +37,37 @@ function Login() {
     <div className="login-page">
       <div className="login-card">
 
-        <div className="login-logo">
+        <div className="login-logo" aria-hidden="true">
           <BookOpen size={35} />
         </div>
 
         <h1>Welcome to BookNest</h1>
+
         <p className="login-subtitle">
           Sign in to access your library account.
         </p>
 
-        <form onSubmit={handleLogin}>
+        <form
+          onSubmit={handleLogin}
+          aria-label="BookNest login form"
+        >
 
           <div className="login-input-group">
             <label htmlFor="email">Email Address</label>
 
             <div className="login-input">
-              <Mail size={19} />
+              <Mail size={19} aria-hidden="true" />
 
               <input
                 id="email"
+                name="email"
                 type="email"
                 placeholder="Enter your email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
+                autoComplete="username"
+                aria-invalid={error ? true : false}
+                aria-describedby={error ? "login-error" : undefined}
                 required
               />
             </div>
@@ -69,21 +77,30 @@ function Login() {
             <label htmlFor="password">Password</label>
 
             <div className="login-input">
-              <Lock size={19} />
+              <Lock size={19} aria-hidden="true" />
 
               <input
                 id="password"
+                name="password"
                 type="password"
                 placeholder="Enter your password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+                aria-invalid={error ? true : false}
+                aria-describedby={error ? "login-error" : undefined}
                 required
               />
             </div>
           </div>
 
           {error && (
-            <p className="login-error" role="alert">
+            <p
+              id="login-error"
+              className="login-error"
+              role="alert"
+              aria-live="assertive"
+            >
               {error}
             </p>
           )}

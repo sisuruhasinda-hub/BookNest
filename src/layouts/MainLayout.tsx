@@ -9,9 +9,12 @@ function MainLayout() {
       <Sidebar />
 
       <div className="main-area">
+      <header>
         <Topbar />
+      </header>
 
-        <main className="main-content">
+
+        <main className="main-content" id="main-content">
           <Outlet />
         </main>
       </div>
