@@ -109,9 +109,24 @@ function Login() {
             Sign In
           </button>
 
-        </form>
+      
+        <div className="demo-account">
+          <h4>Librarian Account</h4>
+          <p>Email: sisuru@gmail.com</p>
+          <p>Password: sisuru2007</p>
+        </div>
+
+       <div className="demo-account">
+          <h4>Member Account</h4>
+          <p>Email: Jhon@gmail.com</p>
+          <p>Password: member123</p>
       </div>
-    </div>
+    
+
+    </form>
+  </div>
+  
+  </div>
   );
 }
 
