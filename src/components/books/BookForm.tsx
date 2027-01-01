@@ -147,7 +147,7 @@ function BookForm({
         aria-required="true"
       />
       <span id="isbn-help">
-        Enter a 10 or 13 digit ISBN. Hyphens are allowed.
+        Enter a 10 or 13 digit ISBN.
       </span>
 
       <label htmlFor="book-year">Published Year</label>
